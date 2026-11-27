@@ -1,0 +1,109 @@
+.
+├── bin
+│   ├── hostapd
+│   └── wpa_supplicant
+├── etc
+│   ├── audio_policy.conf
+│   ├── bluetooth
+│   │   └── rtkbt.conf
+│   ├── firmware
+│   │   ├── rtl8723b_config
+│   │   ├── rtl8723b_fw
+│   │   ├── rtl8723cs_xx_config
+│   │   └── rtl8723cs_xx_fw
+│   ├── media_codecs_google_audio.xml
+│   ├── media_codecs_google_video.xml
+│   ├── media_codecs_performance.xml
+│   ├── media_codecs_rk_vpu.xml
+│   ├── media_codecs.xml
+│   ├── media_profiles_default.xml
+│   ├── mixer_paths.xml
+│   └── wifi
+│       ├── p2p_supplicant_overlay.conf
+│       ├── wifi_efuse_8723bs-vq0_r88.map
+│       ├── wifi_efuse_8723cs_d102.map
+│       ├── wifi_efuse_8723cs_d708.map
+│       ├── wifi_efuse_8723cs_d86.map
+│       ├── wifi_efuse_8723cs_m708.map
+│       ├── wifi_efuse_8723cs_m96.map
+│       ├── wpa_supplicant.conf
+│       └── wpa_supplicant_overlay.conf
+├── lib
+│   ├── egl
+│   │   ├── egl.cfg
+│   │   └── libGLES_mali.so
+│   ├── hw
+│   │   ├── audio.a2dp.default.so
+│   │   ├── audio.primary.rk30board.so
+│   │   ├── audio.vr_bee_hidraw.default.so
+│   │   ├── camera.rk30board.so
+│   │   ├── gpu.rk30board.so
+│   │   ├── gralloc.rk30board.so
+│   │   ├── hwcomposer.rk30board.so
+│   │   ├── lights.rk312x.so
+│   │   ├── power.rk312x.so
+│   │   └── sensors.rk30board.so
+│   ├── libalsautils.so
+│   ├── libapedec.so
+│   ├── libboot_optimization.so
+│   ├── libffmpeg.so
+│   ├── libgralloc_priv_omx.so
+│   ├── libhevcdec.so
+│   ├── libiep.so
+│   ├── libisp_silicomimageisp_api.so
+│   ├── libjesancache.so
+│   ├── libjhead_jni.so
+│   ├── libjhead.so
+│   ├── libjpeghwdec.so
+│   ├── libjpeghwenc.so
+│   ├── libmultiwindow.so
+│   ├── libntfs-3g.so
+│   ├── libOMX_Core.so
+│   ├── libomxvpu_dec.so
+│   ├── libomxvpu_enc.so
+│   ├── libperformance_runtime.so
+│   ├── libpppoe-jni.so
+│   ├── libril-rk29-dataonly.so
+│   ├── librk_audio.so
+│   ├── librkbm.so
+│   ├── librk_demux.so
+│   ├── librk_hevcdec.so
+│   ├── libRkOMX_Resourcemanager.so
+│   ├── librkswscale.so
+│   ├── librk_vpuapi.so
+│   ├── librkwmapro.so
+│   ├── librockchip_update_jni.so
+│   ├── libstagefrighthw.so
+│   ├── libstdc++.so
+│   ├── libstlport.so
+│   ├── libsupol.so
+│   ├── libvpu.so
+│   ├── libwebrtc_audio_coding.so
+│   ├── libwmisc.so
+│   ├── modules
+│   │   ├── esp8089.ko
+│   │   ├── esp_init_data.bin
+│   │   ├── init_data.conf
+│   │   ├── mali.ko
+│   │   ├── optee_armtz.ko
+│   │   ├── optee.ko
+│   │   ├── rk29-ipp.ko
+│   │   ├── rk29-ipp.ko.3.0.101+
+│   │   └── rk29-ipp.ko.3.0.36+
+│   └── rtkbt
+│       ├── 3dd_service.so
+│       ├── autopair_huawei.so
+│       ├── autopair.so
+│       ├── autopair_stack.so
+│       ├── heartbeat.so
+│       ├── vr_bee1_hidraw.so
+│       └── vr_bee2_hidraw.so
+├── required-files.txt
+├── usr
+│   └── keylayout
+│       ├── ff680000_pwm.kl
+│       ├── rk29-keypad.kl
+│       └── rtkbt_virtual_hid.kl
+└── vendor
+
+14 directories, 93 files

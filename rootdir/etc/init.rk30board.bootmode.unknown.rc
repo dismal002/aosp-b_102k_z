@@ -1,0 +1,29 @@
+# Fallback used when U-Boot does not report a boot mode. This board
+# only has eMMC storage, so it mounts the same fstab as the emmc
+# boot mode (the NAND module is not shipped).
+#
+on fs
+# mount mtd partitions
+#    mount ext4 mtd@system /system wait ro noatime nodiratime noauto_da_alloc
+#    start readahead
+#    mount ext4 mtd@metadata /metadata wait noatime nodiratime nosuid nodev noauto_da_alloc
+#    mount ext4 mtd@userdata /data wait noatime nodiratime nosuid nodev noauto_da_alloc
+#    mount ext4 mtd@cache /cache wait noatime nodiratime nosuid nodev noauto_da_alloc
+    mount_all fstab.rk30board
+    swapon_all fstab.rk30board
+
+on init
+# Enable KSM kernel samepage merging
+    write /sys/kernel/mm/ksm/pages_to_scan 100
+    write /sys/kernel/mm/ksm/sleep_millisecs 500
+    write /sys/kernel/mm/ksm/run 1
+
+    write /proc/sys/vm/page-cluster 0
+
+on boot
+# config vm parameter for lowmemory machine
+    write /proc/sys/vm/dirty_ratio 1
+    write /proc/sys/vm/dirty_writeback_centisecs  200
+    write /proc/sys/vm/dirty_expire_centisecs 1500
+
+    write /sys/fs/cgroup/memory/sw/memory.swappiness 100

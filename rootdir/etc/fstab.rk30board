@@ -1,0 +1,21 @@
+# Android fstab for the B-102K-Z (eMMC). This is the stock
+# fstab.rk30board.bootmode.emmc table, installed as /fstab.rk30board
+# so that Android 6.0's unpatched fs_mgr can find it, and used by
+# recovery as /etc/recovery.fstab.
+# Android fstab file.
+#<src>                                          <mnt_point>         <type>    <mnt_flags and options>                       <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+/dev/block/platform/1021c000.rksdmmc/by-name/system         /system             ext4      ro,noatime,nodiratime,noauto_da_alloc                            wait,resize,check
+/dev/block/platform/1021c000.rksdmmc/by-name/cache          /cache              ext4      noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard          wait,check
+/dev/block/platform/1021c000.rksdmmc/by-name/metadata       /metadata           ext4      noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard          wait,check
+/dev/block/platform/1021c000.rksdmmc/by-name/userdata       /data               ext4      noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard          wait,check,encryptable=/metadata/key_file
+# /dev/block/platform/1021c000.rksdmmc/by-name/radical_update /radical_update     ext4      noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard          wait
+
+/devices/10214000.rksdmmc/mmc_host*         auto  auto      defaults        voldmanaged=sdcard1:auto,encryptable=userdata
+
+# Vold does not support multi device path yet
+/devices/101c0000.usb*                          auto     vfat      defaults        voldmanaged=usb:auto
+/devices/10180000.usb*                          auto     vfat      defaults        voldmanaged=usb:auto
+
+/dev/block/zram0                               none                  swap     defaults        zramsize=134217728
